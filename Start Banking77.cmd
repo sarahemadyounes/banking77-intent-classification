@@ -2,14 +2,7 @@
 setlocal
 cd /d "%~dp0"
 set "DEMO_PYTHON=python"
-if exist ".venv\Scripts\python.exe" (
-    set "DEMO_PYTHON=.venv\Scripts\python.exe"
-) else (
-    if exist "..\banking77-api-deps\fastapi\__init__.py" if exist "%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" (
-        set "DEMO_PYTHON=%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-        set "PYTHONPATH=%~dp0..\banking77-api-deps;%~dp0..\transformer-tokenizer-deps;%~dp0..\lime-cpu-deps"
-    )
-)
+if exist ".venv\Scripts\python.exe" set "DEMO_PYTHON=.venv\Scripts\python.exe"
 set "HF_HUB_OFFLINE=1"
 set "TRANSFORMERS_OFFLINE=1"
 echo Open http://127.0.0.1:8000 after the six models start.

@@ -6,6 +6,10 @@ Team 22 · DSC 311 · NLP track
 
 The project classifies English banking messages into 12 intents about cards, PINs, and transfers. The chosen intents include closely related customer requests such as card arrival and delivery estimates. The [shared data notebook](notebooks/00_data_and_baseline.ipynb) documents the data preparation, exploratory analysis, baseline and stopword experiment. [Banking77 dataset](https://huggingface.co/datasets/PolyAI/banking77)
 
+**Selected intents (12)**
+
+`card_arrival`, `card_delivery_estimate`, `activate_my_card`, `card_not_working`, `lost_or_stolen_card`, `change_pin`, `pin_blocked`, `cancel_transfer`, `pending_transfer`, `failed_transfer`, `transfer_not_received_by_recipient`, `transfer_fee_charged`.
+
 ## Setup
 
 Install Python 3.12 and open a terminal in the project root. Create a virtual environment, install the CPU PyTorch build for the demo, and install the rest of the dependencies.
