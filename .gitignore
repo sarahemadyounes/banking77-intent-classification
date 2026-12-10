@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+/models/*.zip
+/models/banking77_models_*/
+/models/*.onnx
+/models/*.safetensors
+/docs/demo/*.tmp

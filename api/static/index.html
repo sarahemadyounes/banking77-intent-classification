@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banking77 — Intent Classifier</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Banking77 home"><span class="brand-mark" aria-hidden="true">B</span>Banking77</a>
+      <a class="docs-link" href="/docs">API docs <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="intro">
+      <h1>Banking intent classifier</h1>
+      <p>Enter a banking request in English to see which of 12 intents the model predicts.</p>
+    </div>
+
+    <div class="panels">
+      <form class="panel request-panel" id="request-form">
+        <h2>Customer request</h2>
+        <label for="model">Model</label>
+        <select id="model" name="model" disabled>
+          <option>Loading models…</option>
+        </select>
+        <div class="field-heading">
+          <label for="request">Message</label>
+          <span id="length" aria-hidden="true">0 / 600</span>
+        </div>
+        <textarea id="request" name="request" maxlength="600" spellcheck="false" disabled
+                  placeholder="How can I change my card PIN?"></textarea>
+        <div class="examples" aria-label="Example requests">
+          <button type="button" class="example" data-text="My card still hasn't arrived." disabled>Card arrival</button>
+          <button type="button" class="example" data-text="How can I change my card PIN?" disabled>Change PIN</button>
+          <button type="button" class="example" data-text="Why is my bank transfer still pending?" disabled>Pending transfer</button>
+        </div>
+        <div class="actions">
+          <label class="live-control"><input type="checkbox" id="live" checked> Predict as I type</label>
+          <button class="predict" id="predict" type="submit" disabled>Predict intent <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="request-status" class="request-status" role="status"></p>
+      </form>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <h2 id="result-title">Prediction</h2>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">↳</div>
+          <p id="empty-message">Enter a message to see its predicted intent.</p>
+        </div>
+        <div id="result" hidden aria-live="polite">
+          <p class="intent" id="intent"></p>
+          <p class="model-name" id="result-model"></p>
+          <div class="confidence-label"><span>Confidence</span><strong id="confidence-text"></strong></div>
+          <meter id="confidence-meter" min="0" max="1" aria-label="Prediction confidence"></meter>
+          <h3>Other likely intents</h3>
+          <ul id="alternatives" class="alternatives"></ul>
+          <p class="latency" id="latency"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
